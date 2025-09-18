@@ -1,4 +1,4 @@
-<ng-container *ngIf="occasions$ | async as occasionsArray">
+﻿<ng-container *ngIf="occasions$ | async as occasionsArray">
   <ng-container *ngIf="occasionsArray?.length > 0; else noOccasions">
     <div class="collection-collapse-block"  [class.open]="!isCollapsed">
       <h3 class="collapse-block-title" (click)="toggleCollapse()">
@@ -16,7 +16,7 @@
               width="20"
               *ngIf="collectionSettings.occasionImageIconUrl"
               height="20"
-              [lazyLoad]="getIconUrl(ent.icon)"
+              [imageLazyLoad]="getIconUrl(ent.icon)"
               class="lazy-loading"
             />
           </li>

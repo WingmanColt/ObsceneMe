@@ -1,4 +1,4 @@
-<!--<app-breadcrumb [breadcrumbs]="currBreadCrumb"></app-breadcrumb>
+﻿<!--<app-breadcrumb [breadcrumbs]="currBreadCrumb"></app-breadcrumb>
 
  section start -->
 <section class="cart-section section-b-space">
@@ -21,7 +21,7 @@
        <tr>
         <td>
          <a [routerLink]="['/shop/product/', product?.id]">
-          <img [defaultImage]="product.images[0]?.src ? product.images[0]?.src : 'assets/images/product/placeholder.jpg'" [lazyLoad]="product.images[0]?.src" class="lazy-loading" alt="{{ product.images[0]?.alt }}" />
+          <img [defaultImage]="product.images[0]?.src ? product.images[0]?.src : 'assets/images/product/placeholder.jpg'" [imageLazyLoad]="product.images[0]?.src" class="lazy-loading" alt="{{ product.images[0]?.alt }}" />
          </a>
         </td>
 

@@ -17,7 +17,7 @@
     </div>
     <div class="order-preview-images">
         <div class="order-preview-images-item">
-            <img [lazyLoad]="this.orderHistory.logoSrc?.length > 0 ? this.orderHistory.logoSrc : this.defaultImage" />
+            <img [imageLazyLoad]="this.orderHistory.logoSrc?.length > 0 ? this.orderHistory.logoSrc : this.defaultImage" />
         </div>
     </div>
 </label>

@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule, NgOptimizedImage } from "@angular/common";
-import { InfiniteScrollModule } from "ngx-infinite-scroll";
+import { InfiniteScrollDirective } from "ngx-infinite-scroll";
 import { SharedModule } from "../shared/shared.module";
 import { ShopRoutingModule } from "./shop-routing.module";
 
@@ -45,6 +45,7 @@ import { CartColumnComponent } from "./checkout/templates/style-two/style-two/ca
 import { FloatingFilterComponent } from "./collection/widgets/floating-filter/floating-filter.component";
 import { TrademarksComponent } from "./collection/widgets/trademarks/trademarks.component";
 import { StorytellerComponent } from "./product/widgets/about-section/about-section/storyteller/storyteller.component";
+import { LazyLoadDirective } from "../directives/lazyImageLoading";
 
 @NgModule({
   declarations: [
@@ -80,12 +81,12 @@ import { StorytellerComponent } from "./product/widgets/about-section/about-sect
     StorytellerComponent
   ],
   imports: [
+ //   InfiniteScrollDirective,
     CommonModule,
     PipesModule,
     SharedModule,
-    InfiniteScrollModule,
     ShopRoutingModule,
-    RouterModule,
+    RouterModule
   ],
 })
 export class ShopModule {}

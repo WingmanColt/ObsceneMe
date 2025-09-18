@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { environment } from "../../../environments/environment";
 import { Currency, Language, SettingEntities, Settings } from "../shared/classes/settings";
-import AsyncLocalStorage from "@createnextapp/async-local-storage";
 import { BehaviorSubject, Observable, shareReplay, switchMap, map, of } from "rxjs";
 import { SubscriptionTrackerService } from "./Tracker/subscription-tracker.service";
 import { TranslateService } from '@ngx-translate/core';
@@ -108,7 +107,7 @@ export class BaseService {
   // Used in AppComponent
   async initializeSettings() {
     try {
-      const storedSettings = await AsyncLocalStorage.getItem("settings");
+      const storedSettings = localStorage.getItem("settings");
       if (storedSettings) {
         this.state.settings = JSON.parse(storedSettings);
         this.activeCurrency$.next(this.state.settings);
@@ -171,7 +170,7 @@ export class BaseService {
 
     // Updated this part
     this.state.settings = { ...this.state.settings, currency: currencyName };
-    await this.storeAsync("settings", JSON.stringify(this.state.settings));
+    this.store("settings", JSON.stringify(this.state.settings));
     this.setActiveCurrency({ currency: currencyName, language: this.state.settings.language });
     return true;
   }
@@ -183,7 +182,7 @@ export class BaseService {
     // Update without mutating the original object
     this.state.settings = { ...this.state.settings, language: languageName };
 
-    await this.storeAsync("settings", JSON.stringify(this.state.settings));
+    this.store("settings", JSON.stringify(this.state.settings));
     this.setActiveCurrency({ currency: this.state.settings.currency, language: languageName });
 
     return true;
@@ -263,9 +262,9 @@ export class BaseService {
 
   // Async LocalStorage
 
-  private async storeAsync(key: string, stateSetting: string): Promise<boolean> {
+  private store(key: string, stateSetting: string) : boolean {
     try {
-      await AsyncLocalStorage.setItem(key, stateSetting);
+      localStorage.setItem(key, stateSetting);
       return true;
     } catch (e) {
       console.error("Error storing data:", e);

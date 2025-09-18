@@ -14,9 +14,6 @@ import { RegisterAffiliateAccountComponent } from './register-affiliate-account/
 import { UserInfoComponent } from "./account/user-info/user-info.component";
 import { PipesModule } from "../shared/pipes/pipes.module";
 import { HistoryCardComponent } from "./account/user-info/history-card/history-card.component";
-import { GiftShuffleComponent } from "./gift-shuffle/gift-shuffle.component";
-import { SlotMachineComponent } from "./gift-shuffle/templates/slot-machine/slot-machine.component";
-import { GiftCardsCarouselComponent } from "./gift-shuffle/gift-cards-carousel/gift-cards-carousel.component";
 import { CategoriesPageComponent } from "./categories/categories.component";
 import { PrivateOfficeOrdersComponent } from "./account/user-info/pages/private-office-orders/private-office-orders.component";
 import { PrivateOfficeSettingsComponent } from "./account/user-info/pages/private-office-settings/private-office-settings.component";
@@ -41,9 +38,6 @@ import { NotFoundComponent } from "../shared/components/404/404.component";
         RegisterAffiliateAccountComponent,
         UserInfoComponent,
         HistoryCardComponent,
-        GiftShuffleComponent,
-        SlotMachineComponent,
-        GiftCardsCarouselComponent,
         CategoriesPageComponent,
         PrivateOfficeOrdersComponent,
         PrivateOfficeSettingsComponent,

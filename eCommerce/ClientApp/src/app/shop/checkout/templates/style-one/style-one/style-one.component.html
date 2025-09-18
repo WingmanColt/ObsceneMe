@@ -1,4 +1,4 @@
-<section class="section-b-space">
+﻿<section class="section-b-space">
     <div class="container">
         <div class="checkout-page">
             <div class="checkout-form">
@@ -134,7 +134,7 @@
 
                                         <ul class="qty">
                                             <li *ngFor="let product of productsArray">
-                                                {{ product.title }} × {{ this.productCount(product) | async }}
+                                                {{ product.title }} Ã— {{ this.productCount(product) | async }}
                                                 <span> {{ updateCurrency(product.price) | asCurrency :
                                                     baseService.activeCurrency }} </span>
                                             </li>

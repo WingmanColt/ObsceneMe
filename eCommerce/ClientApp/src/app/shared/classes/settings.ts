@@ -27,9 +27,3 @@ export class Language {
  code: string;
  name: string;
 }
-export enum BreakpointLabel {
- None = "None",
- Mobile = "Mobile",
- Tablet = "Tablet",
- Desktop = "Desktop",
-}

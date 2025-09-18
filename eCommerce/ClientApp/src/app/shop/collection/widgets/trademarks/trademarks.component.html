@@ -1,4 +1,4 @@
-    <div class="collection-collapse-block"  [class.open]="!isCollapsed" *ngIf="trademarkActive">
+﻿    <div class="collection-collapse-block"  [class.open]="!isCollapsed" *ngIf="trademarkActive">
       <h3 class="collapse-block-title" (click)="toggleCollapse()">
         {{ "Manufacturer" | translate }}
       </h3>
@@ -23,7 +23,7 @@
               width="40"
               *ngIf="!isMobile && collectionSettings.trademarkImageIconUrl"
               height="20"
-              [lazyLoad]="getIconUrl(ent.label)"
+              [imageLazyLoad]="getIconUrl(ent.label)"
               class="lazy-loading"
             />
           </li>

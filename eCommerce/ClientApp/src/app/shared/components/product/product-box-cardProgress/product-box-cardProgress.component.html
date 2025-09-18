@@ -1,4 +1,4 @@
-<div *ngIf="product">
+﻿<div *ngIf="product">
         <div class="card-progress mx-auto"
                 (mouseenter)="onMouseEnter()"
                 (mouseleave)="onMouseLeave()">
@@ -9,7 +9,7 @@
                                 [marketStatus]="this.product.marketStatus"></app-badges>
                         <img class="lazy-loading"
                                 [class]="class"
-                                [lazyLoad]="product.images[currentImageIndex].src" />
+                                [imageLazyLoad]="product.images[currentImageIndex].src" />
                         <div *ngIf="hover"
                                 class="progress-bar"></div>
                 </div>

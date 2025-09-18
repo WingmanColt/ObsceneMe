@@ -9,7 +9,6 @@ import { ReturnsWarrantyComponent } from "./returns-warranty/returns-warranty.co
 import { ContactComponent } from "./contact/contact.component";
 import { RegisterAffiliateAccountComponent } from "./register-affiliate-account/register-affiliate-account.component";
 import { UserInfoComponent } from "./account/user-info/user-info.component";
-import { GiftShuffleComponent } from "./gift-shuffle/gift-shuffle.component";
 import { CategoriesPageComponent } from "./categories/categories.component";
 import { authGuard } from "../Guards/AuthGuard";
 import { ReviewsPageComponent } from "./reviews-page/reviews-page.component";
@@ -40,10 +39,6 @@ const routes: Routes = [
    {
       path: "contact",
       component: ContactComponent,
-   },
-      {
-      path: "gift",
-      component: GiftShuffleComponent,
    },
    {
       path: "register-affiliate-account",

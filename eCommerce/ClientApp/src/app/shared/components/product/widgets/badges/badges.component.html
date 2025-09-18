@@ -1,4 +1,4 @@
-<div [class]="settings.badgeClass" *ngIf="settings.cardShowBadge && settings.cardTypeBadge == 'badges' && marketStatus !== MarketStatus.None" [ngSwitch]="marketStatus">
+﻿<div [class]="settings.badgeClass" *ngIf="settings.cardShowBadge && settings.cardTypeBadge == 'badges' && marketStatus !== MarketStatus.None" [ngSwitch]="marketStatus">
  <span *ngSwitchCase="MarketStatus.Sale">{{ "Sale" | translate }}</span>
  <span *ngSwitchCase="MarketStatus.New">{{ "New" | translate }}</span>
  <span *ngSwitchCase="MarketStatus.PreOrder">{{ "Pre Order" | translate }}</span>

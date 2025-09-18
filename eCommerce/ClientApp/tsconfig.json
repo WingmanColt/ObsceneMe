@@ -15,17 +15,11 @@
     "moduleResolution": "node",
     "importHelpers": true,
     "paths": {
-      "simple-slider": [
-        "./dist/simple-slider"
-      ]
+      "simple-slider": ["./dist/simple-slider"]
     },
     "target": "ES2022",
-    "module": "es2020",
-    "lib": [
-      "es2018",
-      "es2022",
-      "dom"
-    ]
+    "module": "ES2020",
+    "lib": ["es2018","es2022","dom"]
   },
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": false,
@@ -34,8 +28,5 @@
     "strictFunctionTypes": false,
     "strictBindCallApply": false,
     "enableIvy": true
-  },
-  "angularDevServerOptions": {
-    "ssr": true,
   }
 }

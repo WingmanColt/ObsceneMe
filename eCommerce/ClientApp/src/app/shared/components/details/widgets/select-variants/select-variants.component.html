@@ -1,4 +1,4 @@
-<div class="row">
+﻿<div class="row">
     <ng-container *ngFor="let item of this.variants; index as i">
         <!-- For column layout or if item.values has more than 5 items, take full width, else half -->
         <div [class]="viewLayout === 'column' || item.values?.length > 5 ? 'col-12' : 'col-12'">
@@ -15,7 +15,7 @@
                         (click)="toggleDropdown()">
 
                         <img *ngIf="this.selectedVariant[item.title]?.item?.image?.length"
-                            [lazyLoad]="this.baseService.getImageFull(this.selectedVariant[item.title]?.item?.image, productId)"
+                            [imageLazyLoad]="this.baseService.getImageFull(this.selectedVariant[item.title]?.item?.image, productId)"
                             class="lazy-loading selected-icon" /> 
 
                             {{ this.selectedVariant[item.title] ? 
@@ -33,7 +33,7 @@
                             (click)="selectDropdownItem(item.title, ent)">
 
                             <img *ngIf="ent.image?.length" 
-                            [lazyLoad]="this.baseService.getImageFull(ent.image, productId)"
+                            [imageLazyLoad]="this.baseService.getImageFull(ent.image, productId)"
                             class="lazy-loading option-icon" /> 
 
                             {{ ent.value | translate }}
@@ -80,7 +80,7 @@
                 <!--<div class="size-box">
      <ul class="size-variant">
       <li [class.active]="ent.isSelected == true" *ngFor="let ent of item.values; index as i">
-       <a (click)="selectVariant(item.title, ent)"> <img width="25" height="25" [lazyLoad]="'https://img.icons8.com/color/48/' + ent.value?.toLowerCase() + '.png'" class="lazy-loading" /></a>
+       <a (click)="selectVariant(item.title, ent)"> <img width="25" height="25" [imageLazyLoad]="'https://img.icons8.com/color/48/' + ent.value?.toLowerCase() + '.png'" class="lazy-loading" /></a>
       </li>
      </ul>
     </div>-->

@@ -12,18 +12,14 @@ export class LayoutBoxComponent implements OnInit {
  public activeItem: string;
  enable = environment.homeSettings.darkMode;
 
- constructor(private _uiService: UIService) {}
+ constructor(private uiService: UIService) {}
 
- ngOnInit(): void {
-  this._uiService
-   .isDarkMode()
-   .then((x) => {
-    if (x === true) document.body.classList.add("dark");
-    else document.body.classList.remove("dark");
-   })
-   .catch((error) => {
-    console.error("Error checking dark mode:", error);
-   });
+ async ngOnInit(): Promise<void> {
+  const darkMode = await this.uiService.isDarkMode();
+   if(darkMode)
+    document.body.classList.add("dark");
+    else 
+    document.body.classList.remove("dark");
  }
 
  // Is active
@@ -61,7 +57,7 @@ export class LayoutBoxComponent implements OnInit {
   document.documentElement.style.setProperty("--theme-deafult", event.target.value);
  }
  async customizeLayoutDark() {
-  const isDark = await this._uiService.switchDarkMode();
+  const isDark = await this.uiService.switchDarkMode();
   if (isDark) {
    document.body.classList.add("dark");
   } else {

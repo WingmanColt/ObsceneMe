@@ -1,4 +1,4 @@
-<app-simple-slider2 #HomeMainSlider  [hidden]="!sliderConfig.slides?.length"
+﻿<app-simple-slider2 #HomeMainSlider  [hidden]="!sliderConfig.slides?.length"
       [config]="sliderConfig" id="HomeMainSlider"
       [slideTemplate]="HomeMainSliderTemplate" (onSlideChange)="onSlideChange($event)"></app-simple-slider2>
 
@@ -67,7 +67,7 @@
                 [ngStyle]="{ 'border-bottom-left-radius': slide.imageBottomBorderRadius, 'border-bottom-right-radius': slide.imageBottomBorderRadius }"
                 [alt]="slide.desc" style="object-fit: contain;">
 
-              <img *ngIf="slide.image?.startsWith('https://')" [lazyLoad]="slide.image"   
+              <img *ngIf="slide.image?.startsWith('https://')" [imageLazyLoad]="slide.image"   
                 [ngStyle]="{ 'border-bottom-left-radius': slide.imageBottomBorderRadius, 'border-bottom-right-radius': slide.imageBottomBorderRadius }"
                 [alt]="slide.desc" style="object-fit: contain;">
             </ng-template>-->
@@ -76,7 +76,7 @@
     <div class="slide-inner position-absolute w-100 h-100 d-flex flex-column justify-content-center align-items-center" 
       [ngStyle]="{ 'top': 0, 'left': 0 }">
             
-      <!-- ✅ Centered Logo 
+      <!-- âœ… Centered Logo 
       <div *ngIf="slide.logo" 
           class="slide-logo position-absolute d-flex justify-content-center align-items-center">
         <img [src]="slide.logo" alt="logo" class="slide-logo-img">

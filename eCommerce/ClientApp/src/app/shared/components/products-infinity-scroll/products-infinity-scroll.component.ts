@@ -5,7 +5,7 @@ import { BreakpointDetectorService } from 'src/app/Services/Devices/breakpoint-d
 import { ProductsService } from 'src/app/Services/Product/products.service';
 import { ProductListing } from '../../classes/productListing';
 import { ProductSearch } from '../../classes/productSearch';
-import { Products } from 'projects/admin/src/app/classes/product';
+import { Products } from '../../classes/product';
 
 enum LoaderState {
   None = 0,

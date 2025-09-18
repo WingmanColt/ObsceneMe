@@ -1,4 +1,4 @@
-
+﻿
         <div class="stories-container">
           <div class="stories-list">
             
@@ -16,7 +16,7 @@
                   <div class="stories-list__item__inner">
 
                     <img 
-                    [lazyLoad]="getCategoryImageUrl(slide)"         
+                    [imageLazyLoad]="getCategoryImageUrl(slide)"         
                     (load)="onImageLoad()"
                     (error)="onImageError()"
                     alt="{{ slide.title }}" />

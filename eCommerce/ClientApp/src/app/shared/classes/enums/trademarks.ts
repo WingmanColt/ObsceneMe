@@ -96,10 +96,13 @@ export const Trademarks_LabelMapping: Record<Trademarks, string> = {
 };
 
 export const TrademarkArray = Object.values(Trademarks)
-  .filter((value) => typeof value === "number")  // Filter only numeric values
-  .map((id) => ({
-    id: id as number,  // Use numeric value as id
-    label: String(Trademarks[id as keyof typeof Trademarks]),  // Get the label from the enum key
-    isSelected: false
-  }))
-  .slice(1);  // Skip the first element
+  .filter((value) => typeof value === "number")  // Keep only numeric enum values
+  .map((id) => {
+    const key = Object.keys(Trademarks).find(k => (Trademarks as any)[k] === id)!;
+    return {
+      id: id as number,
+      label: key, // Use the enum key as label
+      isSelected: false
+    };
+  })
+  .slice(1); // Skip the first element if needed

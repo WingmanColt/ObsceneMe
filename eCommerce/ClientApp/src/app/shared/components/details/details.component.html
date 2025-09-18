@@ -1,4 +1,4 @@
-<ng-container *ngIf="this.product$ | async as product; else loading">
+﻿<ng-container *ngIf="this.product$ | async as product; else loading">
   <div *ngIf="product">
   <div [ngSwitch]="this.isMobile ? detailsSettings.detailsPageTemplateMobile : detailsSettings.detailsPageTemplate">
     <app-details-template-four *ngSwitchCase="'Four'"

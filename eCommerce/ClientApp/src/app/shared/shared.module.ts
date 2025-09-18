@@ -8,7 +8,6 @@ import { RouterModule } from "@angular/router";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { BarRatingModule } from "ngx-bar-rating";
-import { LazyLoadImageModule } from "ng-lazyload-image";
 import { NgxSkeletonLoaderModule } from "ngx-skeleton-loader";
 import { TranslateModule } from "@ngx-translate/core";
 
@@ -108,6 +107,7 @@ import { AuthResponseComponent } from "./components/modal/auth-modal/pages/respo
     DatePipe /*, provideImageKitLoader("https://ik.imagekit.io/beautyflex/PREMIUMPUFFS/")*/,
   ],
   declarations: [
+    LazyLoadDirective,
     SettingsComponent,
     HeaderOneComponent,
     HeaderTwoComponent,
@@ -183,8 +183,8 @@ import { AuthResponseComponent } from "./components/modal/auth-modal/pages/respo
     ReactiveFormsModule,
     NgbModule,
     BarRatingModule,
-    LazyLoadImageModule,
     TooltipDirective,
+    LazyLoadDirective,
     NgxSkeletonLoaderModule,
     TranslateModule, 
     SettingsComponent,
@@ -256,9 +256,8 @@ import { AuthResponseComponent } from "./components/modal/auth-modal/pages/respo
     ReactiveFormsModule,
     NgbModule,
     BarRatingModule,
-    LazyLoadDirective,
     RedZoomModule,
-    LazyLoadImageModule, // [lazyLoad]
+    //LazyLoadImageModule, // [lazyLoad]
     NgOptimizedImage,
     TranslateModule.forChild(),
     NgxSkeletonLoaderModule.forRoot({

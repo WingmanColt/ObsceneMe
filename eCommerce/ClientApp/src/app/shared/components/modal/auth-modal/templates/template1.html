@@ -1,10 +1,10 @@
-<!--modal popup start-->
+﻿<!--modal popup start-->
 <ng-template class="auth-modal" #authModal let-modal>
     <div class="modal-content">
         <div class="modal-body" *ngIf="!isRegisterPage">
             <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit(this.loginForm?.value)">
 
-                <h2 class="pb-4">ВХОД В ПРОФИЛА</h2>
+                <h2 class="pb-4">Ð’Ð¥ÐžÐ” Ð’ ÐŸÐ ÐžÐ¤Ð˜Ð›Ð</h2>
                 <div class="form-inner">
                     <div class="float-input-group input-row">
                         <input type="text" name="email" [formControl]="loginForm?.controls['email']" placeholder=" "
@@ -89,7 +89,7 @@
 <div class="form-wrap">
     <div class="form-inner-wrap">
         <div class="popup-close close-icon"></div>
-        <h2>ВХОД В ПРОФИЛА</h2>
+        <h2>Ð’Ð¥ÐžÐ” Ð’ ÐŸÐ ÐžÐ¤Ð˜Ð›Ð</h2>
         <div class="input-row">
             <div class="animated-input-group">
                 <input id="auth" type="text" name="user_auth" placeholder="E-mail" value="" class="profile-form-input"
@@ -100,19 +100,19 @@
         </div>
         <div class="input-row">
             <div class="animated-input-group">
-                <input id="pw" type="password" name="user_pw" placeholder="Парола" value="" class="profile-form-input"
+                <input id="pw" type="password" name="user_pw" placeholder="ÐŸÐ°Ñ€Ð¾Ð»Ð°" value="" class="profile-form-input"
                     required="">
                 <div class="password-show-button"></div>
-                <label for="pw" class="label">Парола</label>
+                <label for="pw" class="label">ÐŸÐ°Ñ€Ð¾Ð»Ð°</label>
                 <span class="bar"></span>
             </div>
         </div>
         <div class="input-row">
-            <button type="submit" formnovalidate="" class="button full-width">Вход</button>
+            <button type="submit" formnovalidate="" class="button full-width">Ð’Ñ…Ð¾Ð´</button>
         </div>
         <div class="input-row links">
-            <div data-popup-handler="forget-password" class="auth-link">Забравена парола</div>
-            <a href="/register/" class="auth-link">Регистрация</a>
+            <div data-popup-handler="forget-password" class="auth-link">Ð—Ð°Ð±Ñ€Ð°Ð²ÐµÐ½Ð° Ð¿Ð°Ñ€Ð¾Ð»Ð°</div>
+            <a href="/register/" class="auth-link">Ð ÐµÐ³Ð¸ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ</a>
         </div>
     </div>
 </div>-->

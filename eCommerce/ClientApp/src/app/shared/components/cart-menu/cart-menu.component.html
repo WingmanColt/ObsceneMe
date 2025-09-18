@@ -1,4 +1,4 @@
-<div class="overlay" [class.active]="isCartMenuOpen" *ngIf="settings.myCartSettings.overlay"></div>
+﻿<div class="overlay" [class.active]="isCartMenuOpen" *ngIf="settings.myCartSettings.overlay"></div>
 <div id="mySidenav" class="sidenav" [class.openSide]="isCartMenuOpen" *ngIf="settings.showMyCart">
 
   <nav>
@@ -12,7 +12,7 @@
           <li *ngFor="let product of cartItems; trackBy: trackByProductId" class="clearfix">
             <div class="product-wrapper">
               <div class="img-wrapper" [routerLink]="['/shop/product/', product?.id]">
-                <img [defaultImage]="'assets/images/product/placeholder.jpg'" [lazyLoad]="product?.image" class="lazy-loading" />
+                <img [defaultImage]="'assets/images/product/placeholder.jpg'" [imageLazyLoad]="product?.image" class="lazy-loading" />
               </div>
               <div class="item-content">
                 <div class="item-title">

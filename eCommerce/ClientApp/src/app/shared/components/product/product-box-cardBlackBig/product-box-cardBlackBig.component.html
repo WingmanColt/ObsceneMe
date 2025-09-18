@@ -1,4 +1,4 @@
-<div class="cards-container" *ngIf="product">
+﻿<div class="cards-container" *ngIf="product">
  <div class="card cardBlackBig">
   <div class="top-bar">
    <app-badges [badgeClass]="'badge-text'" [settings]="settings" [marketStatus]="this.product.marketStatus"></app-badges>
@@ -31,7 +31,7 @@
      {{ baseService.calcCurrency(product?.price - product?.discountRate) | asCurrency : baseService.activeCurrency }}
     </p>
 
-    <a href="javascrip:void(0)" class="btn-large btn-light btn-border" title="Преди да направиш поръчка, избери вариянт"> <i class="las la-cart-plus"></i> Поръчай сега </a>
+    <a href="javascrip:void(0)" class="btn-large btn-light btn-border" title="ÐŸÑ€ÐµÐ´Ð¸ Ð´Ð° Ð½Ð°Ð¿Ñ€Ð°Ð²Ð¸Ñˆ Ð¿Ð¾Ñ€ÑŠÑ‡ÐºÐ°, Ð¸Ð·Ð±ÐµÑ€Ð¸ Ð²Ð°Ñ€Ð¸ÑÐ½Ñ‚"> <i class="las la-cart-plus"></i> ÐŸÐ¾Ñ€ÑŠÑ‡Ð°Ð¹ ÑÐµÐ³Ð° </a>
     <!--<div class="purchase d-flex justify-content-between">
      <span>({{ product?.ratingVotes }})</span>
 

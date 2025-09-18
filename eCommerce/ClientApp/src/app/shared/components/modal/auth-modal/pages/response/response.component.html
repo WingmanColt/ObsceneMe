@@ -1,5 +1,5 @@
-<div class="login-card-logoBox">
-  <img [lazyLoad]="getLogoUrl(1)" class="cl-logoImage rounded" [alt]="settings.webName">
+﻿<div class="login-card-logoBox">
+  <img [imageLazyLoad]="getLogoUrl(1)" class="cl-logoImage rounded" [alt]="settings.webName">
     
     <a [routerLink]="['/']" >
         {{ settings.webName }}
@@ -23,7 +23,7 @@
 </div>
 
     <div class="login-card-header d-flex justify-content-center align-items-center">
-    <h1> {{ "🎉 Welcome back!" | translate }}</h1>
+    <h1> {{ "ðŸŽ‰ Welcome back!" | translate }}</h1>
     <br>
     <h2> {{ "You've successfully logged in." | translate }}</h2>
     </div>

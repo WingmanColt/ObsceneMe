@@ -1,4 +1,4 @@
-<div class="mega-menu-container" *ngIf="!onCategoriesPage"
+﻿<div class="mega-menu-container" *ngIf="!onCategoriesPage"
   [ngClass]="[settings.megaMenuStyle, isMegaMenuActive ? 'open' : '']"
   (mouseenter)="setOverflow(true)" 
   (mouseleave)="setOverflow(false)"
@@ -55,7 +55,7 @@
                     <div class="image-wrapper">
                       <i class="las" [ngClass]="sub.icon" *ngIf="sub.icon?.startsWith('la')"></i>
                       <img *ngIf="!sub.icon?.startsWith('la')"
-                           [lazyLoad]="settings.categoryImageUrl + currentCategory?.shortName + '/' + sub.icon + settings.categoryImageUrlExtension"
+                           [imageLazyLoad]="settings.categoryImageUrl + currentCategory?.shortName + '/' + sub.icon + settings.categoryImageUrlExtension"
                            class="lazy-loading"
                            alt="{{ sub.title }}" />
                     </div>

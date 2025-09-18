@@ -1,4 +1,4 @@
-<div class="circle-categories-container">
+﻿<div class="circle-categories-container">
  
  <!-- <ng-container *ngIf="subCategories?.length > 0; else noSubCategories">
 
@@ -11,7 +11,7 @@
       <div class="image-wrapper">
 
         <img 
-             [lazyLoad]="settings.categoryImageUrl + sub.categoryShortName + '/' + sub.icon + settings.categoryImageUrlExtension"
+             [imageLazyLoad]="settings.categoryImageUrl + sub.categoryShortName + '/' + sub.icon + settings.categoryImageUrlExtension"
              class="lazy-loading"
              alt="{{ sub.title }}" />
       </div>
@@ -41,7 +41,7 @@
       <div class="image-wrapper">
 
         <img 
-             [lazyLoad]="settings.categoryImageUrl + sub.categoryShortName + '/' + sub.icon + settings.categoryImageUrlExtension"
+             [imageLazyLoad]="settings.categoryImageUrl + sub.categoryShortName + '/' + sub.icon + settings.categoryImageUrlExtension"
              class="lazy-loading"
              alt="{{ sub.title }}" />
       </div>

@@ -6,7 +6,6 @@ import { HomeRoutingModule } from "./home-routing.module";
 // Widgest Components
 import { StyleBigSwiperHomeComponent } from "./style-big-swiper/style-big-swiper.component";
 
-import { LazyLoadImageModule } from "ng-lazyload-image";
 import { StyleTwoHomeComponent } from "./style-two/style-two.component";
 import { CircleCategoriesComponent } from "./widgets/circle-categories/circle-categories.component";
 import { ProductReviewCarouselComponent } from "./widgets/product-review-carousel/product-review-carousel.component";
@@ -31,7 +30,7 @@ import { AdBannerComponent } from "./widgets/ad-banner/ad-banner.component";
         AdBannerComponent,
      //   SafeUrlPipe
         ],
-    imports: [CommonModule, HomeRoutingModule, LazyLoadImageModule, SharedModule],
+    imports: [CommonModule, HomeRoutingModule, SharedModule],
   //  exports: [SafeUrlPipe]
 })
 export class HomeModule { }

@@ -1,5 +1,5 @@
-<div class="login-card-logoBox">
-  <img [lazyLoad]="getLogoUrl(1)" class="cl-logoImage rounded" [alt]="settings.webName">
+﻿<div class="login-card-logoBox">
+  <img [imageLazyLoad]="getLogoUrl(1)" class="cl-logoImage rounded" [alt]="settings.webName">
     
     <a [routerLink]="['/']" >
         {{ settings.webName }}
@@ -74,7 +74,7 @@
             <!-- Resend and Timer -->
             <div class="login-card-footer">
                 <div class="footer-container" *ngIf="(timerService.timerValue$ | async) <= 0">
-                <span>{{ 'Didn’t receive a code?' | translate }}</span>
+                <span>{{ 'Didnâ€™t receive a code?' | translate }}</span>
                 <a (click)="resendCode()" *ngIf="!isResendClicked && resendAttempts < 3">{{ 'Resend' | translate }}</a>
                 <a *ngIf="isResendClicked"><span class="spinner-border spinner-border-sm"></span></a>
                 </div>

@@ -1,4 +1,4 @@
-<div *ngIf="product">
+﻿<div *ngIf="product">
   <div class="product-card-gallery">
     <div class="slider-wrapper">
       <div class="product-info d-flex">
@@ -110,12 +110,12 @@
 
       <div class="front">
         <img [defaultImage]="ImageSrc ? ImageSrc : 'assets/images/product/placeholder.jpg'"
-          [lazyLoad]="ImageSrc ? ImageSrc : product.images[0]?.src" class="lazy-loading"
+          [imageLazyLoad]="ImageSrc ? ImageSrc : product.images[0]?.src" class="lazy-loading"
           alt="{{ product?.images[0]?.alt }}">
       </div>
       <div class="back">
         <img [defaultImage]="ImageSrc ? ImageSrc : 'assets/images/product/placeholder.jpg'"
-          [lazyLoad]="ImageSrc ? ImageSrc : product.images[1]?.src" class="lazy-loading"
+          [imageLazyLoad]="ImageSrc ? ImageSrc : product.images[1]?.src" class="lazy-loading"
           alt="{{ product?.images[1]?.alt }}">
       </div>
 

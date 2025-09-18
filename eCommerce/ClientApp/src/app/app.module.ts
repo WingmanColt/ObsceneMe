@@ -1,5 +1,4 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
-import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { LoadingBarRouterModule } from "@ngx-loading-bar/router";
 import { SharedModule } from "./shared/shared.module";
 import { AppRoutingModule } from "./app-routing.module";
@@ -10,23 +9,18 @@ import { PagesComponent } from "./pages/pages.component";
 import { WebApiUrls } from "./configs/webApiUrls";
 import { FormsModule } from "@angular/forms";
 import { httpInterceptorProviders } from "./Interceptors";
-import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { BrowserModule } from "@angular/platform-browser";
-import { HttpBackend, HttpClientModule } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi, HttpBackend } from '@angular/common/http';
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "./Interceptors/TranslateHttpLoader";
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
-
+// Updated HttpLoaderFactory to accept HttpClient (recommended)
 export function HttpLoaderFactory(httpBackend: HttpBackend) {
-  // Array of translation file prefixes, adjust the array according to your project
   const translationPrefixes = [
     './assets/i18n/',
     './assets/i18n/parfume/',
-    //'./assets/i18n/general/', 
-  //  './assets/i18n/categories/',
-    //'./assets/i18n/products/'
   ];
-
   return new TranslateHttpLoader(httpBackend, translationPrefixes);
 }
 
@@ -34,22 +28,24 @@ export function HttpLoaderFactory(httpBackend: HttpBackend) {
   declarations: [AppComponent, ShopComponent, PagesComponent],
   imports: [
     BrowserModule,
-    HttpClientModule,
     SharedModule,
     FormsModule,
-    BrowserAnimationsModule,
-    NgbModule,
     LoadingBarRouterModule,
     AppRoutingModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpBackend]
+        deps: [HttpBackend]  // keep HttpBackend if you want interceptors bypassed
       }
     }),
+    NgbModule,
   ],
-  providers: [WebApiUrls, httpInterceptorProviders],
+  providers: [
+    WebApiUrls,
+    httpInterceptorProviders,
+    provideHttpClient(withInterceptorsFromDi()) // ⚡ replaces deprecated HttpClientModule
+  ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

@@ -20,7 +20,7 @@ export class UserAccountModalService {
   }
 
   async getModalState() {
-    const modalState = await this.localStorageService.get("authModal");
+    const modalState = this.getStoredDiscount();
     this.isModalActive = modalState;
     return this.isModalActive;
   }
@@ -34,5 +34,18 @@ export class UserAccountModalService {
     await this.localStorageService.set("authModal", false);
     this.showModalSource.next(undefined);
   }
+
+  private getStoredDiscount(): number {
+  const raw = localStorage.getItem("authModal");
+  if (!raw) return 0;
+
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.length : 0;
+  } catch (e) {
+    console.error("Error parsing stored cart items:", e);
+    return 0;
+  }
+}
 }
 

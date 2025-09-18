@@ -1,4 +1,4 @@
-<app-simple-slider2
+﻿<app-simple-slider2
   *ngIf="sliderConfig.slides?.length"
   id="SliderCategoriesBadges"
   [config]="sliderConfig"
@@ -14,7 +14,7 @@
         </div>
         
         <img
-          [lazyLoad]="getCategoryImageUrl(slide)"
+          [imageLazyLoad]="getCategoryImageUrl(slide)"
           (load)="onImageLoad()"
           (error)="onImageError()"
         />

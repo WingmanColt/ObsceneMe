@@ -1,60 +1,59 @@
 import { Injectable } from "@angular/core";
-import AsyncLocalStorage from "@createnextapp/async-local-storage";
 
 @Injectable({
- providedIn: "root",
+  providedIn: "root",
 })
 export class LocalStorageService {
- constructor() {}
+  constructor() {}
 
- async getStateItem<T>(key: string, defaultValue: T): Promise<T> {
-  let value: T;
-  try {
-   value = await this.get(key);
-   if (value === null) {
-    value = defaultValue;
-   }
-  } catch (error) {
-   console.error(`Error getting item ${key} from async local storage: `, error);
-   value = defaultValue;
+  // Get an item, with a default value fallback
+  async getStateItem<T>(key: string, defaultValue: T): Promise<T> {
+    try {
+      const value = await this.get<T>(key);
+      return value !== null && value !== undefined ? value : defaultValue;
+    } catch (error) {
+      console.error(`Error getting item ${key}: `, error);
+      return defaultValue;
+    }
   }
-  return value;
- }
- // async get<T>(key: string): Promise<T | null> {
 
- /*return AsyncLocalStorage.getItem(key); 
-  .then((data) => {
-   if (data) return JSON.parse(data);
-   return null;
-  });*/
- //}
- get = async (key: string): Promise<any> => {
-  let data;
-  try {
-   if (!localStorage[key] || localStorage[key].trim() === "") {
-    return null;
-   }
-   data = JSON.parse(localStorage[key]);
-   return data;
-  } catch (e) {
-   console.error(`Error getting item ${key} from async local storage: `, e);
-   return null;
-  }
- };
- async set<T>(key: string, value: T): Promise<void> {
-  try {
-   let dataToStore = typeof value === "string" ? value : JSON.stringify(value);
-   await AsyncLocalStorage.setItem(key, dataToStore);
-  } catch (e) {
-   console.error(`Error setting item ${key} to async local storage: `, e);
-  }
- }
+  // Generic get method
+  get = async <T>(key: string): Promise<T | null> => {
+    try {
+      const item = localStorage.getItem(key);
+      if (!item) return null;
+      return JSON.parse(item) as T;
+    } catch (e) {
+      console.error(`Error parsing item ${key}: `, e);
+      return null;
+    }
+  };
 
- async remove(key: string): Promise<void> {
-  await AsyncLocalStorage.removeItem(key);
- }
+  // Generic set method
+  set = async <T>(key: string, value: T): Promise<void> => {
+    try {
+      const dataToStore = typeof value === "string" ? value : JSON.stringify(value);
+      localStorage.setItem(key, dataToStore);
+    } catch (e) {
+      console.error(`Error setting item ${key}: `, e);
+    }
+  };
 
- async clear(): Promise<void> {
-  await AsyncLocalStorage.clear();
- }
+  // Remove an item
+  remove = async (key: string): Promise<void> => {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {
+      console.error(`Error removing item ${key}: `, e);
+    }
+  };
+
+  // Clear all items
+  clear = async (): Promise<void> => {
+    try {
+      localStorage.clear();
+    } catch (e) {
+      console.error("Error clearing localStorage: ", e);
+    }
+  };
 }
