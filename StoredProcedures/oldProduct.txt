@@ -1,0 +1,423 @@
+CREATE PROCEDURE [dbo].[spProduct](
+@id int = NULL,
+@Title nvarchar(100) = NULL,  
+@Details nvarchar(4000) = NULL, 
+@Description nvarchar(4000) = NULL, 
+@VideoUrl nvarchar(2048) = NULL, 
+@Price decimal(10,2) = 0.0,
+@DiscountRate decimal(10,2) = 0.0,
+
+@CategoryId int = 0,
+@SubCategoryId int = 0,
+@Quantity int = 0,
+@Sold int = 0,
+@BrandId int = 0,
+
+@UserId varchar(254) = NULL, 
+@Gif1_Url varchar(2048) = NULL, 
+@Gif1_Title varchar(100) = NULL, 
+@Gif1_Details varchar(1000) = NULL,
+
+@Gif2_Url varchar(2048) = NULL, 
+@Gif2_Title varchar(100) = NULL, 
+@Gif2_Details varchar(1000) = NULL, 
+
+@Gif3_Url varchar(2048) = NULL, 
+@Gif3_Title varchar(100) = NULL, 
+@Gif3_Details varchar(1000) = NULL, 
+
+@IsFreeShipping bit = 0,
+@IsReturnRequestAllowed bit = 0,
+
+@Rating decimal(10,2) = 0.0,
+@PositiveRating decimal(10,2) = 0.0,
+@RatingVotes int = 0,
+@VotedUsers int = 0,
+@Views int = 0,
+
+@ApproveType int = 0,
+@ItemType int = 0,
+@PremiumPackage int = 0,
+@MarketStatus int = 0,
+@Status int = 0,
+@Gender int = 0,
+
+@CreatedOn varchar(60) = NULL,
+@ExpiredOn varchar(60) = NULL,
+
+@isInFavourites bit = 0,
+@ProductId int = NULL,
+@ParameterNames NVARCHAR(50) = NULL,
+@StatementType NVARCHAR(40) = NULL,
+@CurrentUser varchar(254) = NULL, -- Assuming this is a user's email
+@Take int = null,
+@newId int = null output)
+AS
+BEGIN
+SET NOCOUNT ON;
+
+
+DECLARE @defaultTitle nvarchar(254) = ISNULL(@Title, '');
+DECLARE @defaultUserId varchar(254) = ISNULL(@UserId, '');
+
+DECLARE @defaultCategoryId int = ISNULL(@CategoryId, 0);
+DECLARE @defaultSubCategoryId int = ISNULL(@SubCategoryId, 0);
+DECLARE @defaultBrandId int = ISNULL(@BrandId, 0);
+DECLARE @defaultQuantity int = ISNULL(@Quantity, 0);
+DECLARE @defaultSold int = ISNULL(@Sold, 0);
+
+      IF @StatementType = 'Create'
+       BEGIN 
+            INSERT INTO [db_a75515_obuvkibg].[dbo].[Product](
+Title, 
+Details,
+Description,
+VideoUrl,
+Quantity,
+Price,
+DiscountRate,
+CategoryId,
+SubCategoryId,
+BrandId,
+UserId,
+Gif1_Url,
+Gif1_Title,
+Gif1_Details,
+Gif2_Url,
+Gif2_Title,
+Gif2_Details,
+Gif3_Url,
+Gif3_Title,
+Gif3_Details,
+IsFreeShipping,
+IsReturnRequestAllowed,
+Rating,
+PositiveRating,
+RatingVotes,
+VotedUsers,
+Views,
+Gender,
+ApproveType,
+ItemType,
+PremiumPackage,
+MarketStatus,
+Status,
+CreatedOn,
+ExpiredOn
+) VALUES (
+@Title, 
+@Details,
+@Description,
+@VideoUrl,
+@Quantity,
+@Price,
+@DiscountRate,
+@CategoryId,
+@SubCategoryId,
+@BrandId,
+@UserId,
+@Gif1_Url,
+@Gif1_Title,
+@Gif1_Details,
+@Gif2_Url,
+@Gif2_Title,
+@Gif2_Details,
+@Gif3_Url,
+@Gif3_Title,
+@Gif3_Details,
+@IsFreeShipping,
+@IsReturnRequestAllowed,
+
+@Rating,
+@PositiveRating,
+@RatingVotes,
+@VotedUsers,
+@Views,
+@Gender,
+@ApproveType,
+@ItemType,
+@PremiumPackage,
+@MarketStatus,
+@Status,
+
+@CreatedOn,
+@ExpiredOn
+)	 
+			 select @newId = Scope_Identity() 
+			  return @newId 
+               END 
+
+IF @StatementType = 'Select'
+BEGIN
+    SELECT * 
+    FROM [db_a75515_obuvkibg].[dbo].[Product]
+    WHERE id = @id
+
+    SELECT * 
+    FROM [dbo].[Image]
+    WHERE ProductId = @id
+
+    SELECT DISTINCT t1.Id, t1.ProductId, t2.Title, t2.Icon, t3.Value, t3.Image
+    FROM [dbo].[VariantProductRelation] t1
+    INNER JOIN [dbo].[Variants] t2 ON t1.VariantId = t2.Id
+    INNER JOIN [dbo].[VariantItem] t3 ON t1.VariantItemId = t3.Id
+    WHERE t1.ProductId = @id 
+    AND t2.Id = t1.VariantId 
+    AND t3.Id = t1.VariantItemId
+
+    SELECT * 
+    FROM [dbo].[Reviews]
+    WHERE ProductId = @id
+
+    SELECT * FROM [dbo].[Brands]
+    WHERE Id = (SELECT BrandId FROM [db_a75515_obuvkibg].[dbo].[Product] WHERE id = @id);
+
+    SELECT * 
+    FROM [dbo].[Bundle]
+    WHERE ProductId = @id 
+
+    SELECT * FROM [dbo].[Category]
+    WHERE Id = (SELECT CategoryId FROM [db_a75515_obuvkibg].[dbo].[Product] WHERE id = @id);
+
+    SELECT * FROM [dbo].[SubCategory]
+    WHERE Id = (SELECT SubCategoryId FROM [db_a75515_obuvkibg].[dbo].[Product] WHERE id = @id);
+END
+
+		IF @StatementType = 'SelectByTitle'
+        BEGIN
+            SELECT * FROM [db_a75515_obuvkibg].[dbo].[Product]
+			WHERE Title = @Title
+        END
+
+        IF @StatementType = 'GetById'
+        BEGIN
+            SELECT * FROM [db_a75515_obuvkibg].[dbo].[Product]
+			WHERE Id = @id
+        END
+
+
+	IF @StatementType = 'GetAllCountBy'
+        BEGIN
+            SELECT COUNT(*) FROM [db_a75515_obuvkibg].[dbo].[Product]
+             WHERE CategoryId = @defaultCategoryId OR SubCategoryId = @defaultSubCategoryId
+             AND UserId = @defaultUserId;
+
+        END
+
+	IF @StatementType = 'AddRating'
+        BEGIN
+
+		  MERGE [db_a75515_obuvkibg].[dbo].[Product] AS Target
+		  USING [db_a75515_obuvkibg].[dbo].[Product] AS Source
+		  ON Source.Id = Target.Id
+ 
+    -- For Updates
+    WHEN MATCHED THEN UPDATE SET
+        Target.RatingVotes	+= @RatingVotes,
+        Target.Rating += ((Source.Rating * @RatingVotes) + @Rating) / (Source.RatingVotes + 1),
+		Target.VotedUsers += 1;
+		END
+IF @StatementType = 'GetAllFiltering'
+BEGIN
+    SELECT
+        T1.Id,
+        T1.Title,
+        T1.Details,
+        T1.CategoryId,
+        C.ShortName AS CategoryName, -- Replace with the correct column name
+        T1.SubCategoryId,
+        S.ShortName AS SubCategoryName, -- Replace with the correct column name
+        T1.BrandId,
+        B.ShortName AS BrandName, -- Replace with the correct column name
+        T1.Price,
+        T1.DiscountRate,
+        T1.MarketStatus,
+        T1.PremiumPackage,
+        T1.Rating,
+        T1.RatingVotes
+    FROM
+        [dbo].[Product] AS T1
+    LEFT JOIN
+        [dbo].[Category] AS C ON T1.CategoryId = C.Id
+    LEFT JOIN
+        [dbo].[SubCategory] AS S ON T1.SubCategoryId = S.Id
+    LEFT JOIN
+        [dbo].[Brands] AS B ON T1.BrandId = B.Id
+    ORDER BY
+        T1.CreatedOn DESC
+
+    -- Second select is for the Image table, etc.
+    SELECT
+        T2.ProductId,
+        T2.Src
+    FROM
+        [dbo].[Image] AS T2
+
+    -- Third select is for VariantProductRelation, Variants, and VariantItem
+    SELECT
+        DISTINCT t1.Id,
+        t1.ProductId,
+        t2.Title,
+        t2.Icon,
+        t3.Value,
+        t3.Image
+    FROM
+        [dbo].[VariantProductRelation] t1
+    INNER JOIN
+        [dbo].[Variants] t2 ON t1.VariantId = t2.Id
+    INNER JOIN
+        [dbo].[VariantItem] t3 ON t1.VariantItemId = t3.Id
+    WHERE
+        t2.Id = t1.VariantId
+        AND t3.Id = t1.VariantItemId
+
+    -- Fourth select is for Reviews
+    SELECT
+        *
+    FROM
+        [dbo].[Reviews]
+END
+
+
+
+
+	IF @StatementType = 'GetAllShort'
+        BEGIN
+
+        SELECT  *
+        FROM  [dbo].[Product]
+        WHERE Title LIKE '%' + @defaultTitle + '%';
+        SELECT Src, ProductId
+        FROM  [dbo].[Image]
+        WHERE ProductId IN (SELECT Id FROM [dbo].[Product] WHERE Title LIKE '%' + @defaultTitle + '%')
+        END
+
+
+   IF @StatementType = 'GetSpecialProduct'
+       BEGIN
+
+	SELECT T1.Id, T1.Title, T1.CategoryId, T1.SubCategoryId, T1.Price, T1.Rating, T1.DiscountRate, T1.VideoUrl, T1.Quantity, T1.RatingVotes, T1.MarketStatus
+    FROM [dbo].[Product] AS T1
+	ORDER BY T1.CreatedOn DESC
+
+    --Second select is second table, etc.
+    SELECT  *
+    FROM [dbo].[Image] AS T2
+
+    SELECT DISTINCT t1.Id, t1.ProductId, t2.Title, t2.Icon, t3.Value, t3.Image
+    FROM [dbo].[VariantProductRelation]  t1
+
+    INNER JOIN [dbo].[Variants] t2 ON t1.VariantId = t2.Id
+    INNER JOIN [dbo].[VariantItem] t3 ON t1.VariantItemId = t3.Id
+    WHERE t2.Id = t1.VariantId AND t3.Id = t1.VariantItemId
+
+	SELECT  *
+    FROM [dbo].[Reviews] AS T4
+	
+     END	
+
+
+      IF @StatementType = 'GetRelatedProducts'
+        BEGIN
+
+SELECT TOP (@Take)
+    T1.Id, 
+    T1.Title, 
+    T1.Price, 
+    T1.Rating, 
+    T1.CategoryId,
+    T1.SubCategoryId,
+    T1.DiscountRate, 
+    T1.RatingVotes, 
+    T1.MarketStatus,
+    T1.PremiumPackage,
+    T2.Src
+FROM  
+    [dbo].[Product] AS T1
+LEFT JOIN (
+    SELECT  Src, ProductId
+    FROM  
+        [dbo].[Image] AS T2
+    WHERE  
+        T2.Id IN (
+            SELECT MIN(Id)
+            FROM [dbo].[Image]
+            WHERE ProductId = T2.ProductId
+        )
+) AS T2
+ON 
+    T1.Id = T2.ProductId
+ORDER BY 
+    T1.CreatedOn DESC
+     END	
+		   IF @StatementType = 'GetAllBy'
+        BEGIN
+
+		SELECT * FROM [db_a75515_obuvkibg].[dbo].[Product] AS ent
+                WHERE CategoryId = @defaultCategoryId OR SubCategoryId = @defaultSubCategoryId
+                AND UserId = @defaultUserId;
+		END
+
+IF @StatementType = 'Update'
+        BEGIN
+            UPDATE [db_a75515_obuvkibg].[dbo].[Product] SET 
+Title = @Title, 
+Details = @Details,
+Description = @Description,
+VideoUrl = @VideoUrl,
+Quantity = @Quantity,
+Price = @Price,
+DiscountRate = @DiscountRate,
+CategoryId = @CategoryId,
+SubCategoryId = @SubCategoryId,
+BrandId = @BrandId,
+UserId = @UserId,
+Gif1_Url = @Gif1_Url,
+Gif1_Title = @Gif1_Title,
+Gif1_Details = @Gif1_Details,
+Gif2_Url = @Gif2_Url,
+Gif2_Title = @Gif2_Title,
+Gif2_Details = @Gif2_Details,
+Gif3_Url = @Gif3_Url,
+Gif3_Title = @Gif3_Title,
+Gif3_Details = @Gif3_Details,
+IsFreeShipping = @IsFreeShipping,
+IsReturnRequestAllowed = @IsReturnRequestAllowed,
+Rating = @Rating,
+PositiveRating = @PositiveRating,
+RatingVotes = @RatingVotes,
+VotedUsers = @VotedUsers,
+Views = @Views,
+Gender = @Gender,
+ApproveType = @ApproveType,
+ItemType = @ItemType,
+PremiumPackage = @PremiumPackage,
+MarketStatus = @MarketStatus,
+Status = @Status
+			 WHERE Id = @id
+
+			 select @newId = Scope_Identity() 
+			  return @newId 
+        END
+      IF @StatementType = 'Delete'
+        BEGIN
+            DELETE FROM [db_a75515_obuvkibg].[dbo].[Product]
+            WHERE id = @id
+        END
+
+        	 IF @StatementType = 'UpdateProductsCount'
+        BEGIN
+            UPDATE [db_a75515_obuvkibg].[dbo].[Product] SET 
+			Quantity = @defaultQuantity,
+            Sold = @defaultSold,
+            MarketStatus = @MarketStatus,
+            PremiumPackage = @PremiumPackage
+			 WHERE Id = @id
+        END
+
+        	IF @StatementType = 'GetBestSoldProduct'
+        BEGIN
+            SELECT TOP 3 * FROM [db_a75515_obuvkibg].[dbo].[Product]
+            ORDER BY Sold DESC;
+        END
+END

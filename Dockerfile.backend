@@ -1,0 +1,52 @@
+# ===== Build Stage =====
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# Install Node 20 LTS for Angular build
+RUN apt-get update && apt-get install -y curl \
+    && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y nodejs \
+    && node -v && npm -v
+
+# Copy solution and project files first (for efficient caching)
+COPY *.sln ./
+COPY eCommerce/*.csproj eCommerce/
+COPY Data/*.csproj Data/
+COPY Entities/*.csproj Entities/
+COPY Core/*.csproj Core/
+COPY Services/*.csproj Services/
+COPY StoredProcedures/*.csproj StoredProcedures/
+COPY Payments/*.csproj Payments/
+
+# Restore NuGet packages
+RUN dotnet restore
+
+# Copy everything else (includes ClientApp and certs)
+COPY . .
+
+# Copy certs into container
+COPY certs /certs
+
+# Create directory for DataProtection keys
+RUN mkdir -p /app/eCommerceKeys
+
+# Publish backend
+WORKDIR /src/eCommerce
+RUN dotnet publish -c Release -o /app/publish
+
+# ===== Runtime Stage =====
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
+WORKDIR /app
+
+# Copy published app
+COPY --from=build /app/publish .
+
+# Copy certs and DataProtection keys
+COPY --from=build /certs /certs
+COPY --from=build /app/eCommerceKeys /app/eCommerceKeys
+
+# Expose port
+EXPOSE 5000
+
+# Start the app
+ENTRYPOINT ["dotnet", "eCommerce.dll"]

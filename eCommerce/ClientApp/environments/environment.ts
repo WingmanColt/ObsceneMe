@@ -49,6 +49,6 @@ export const environment = {
   placeholderSrc: "https://ik.imagekit.io/beautyflex/placeholder-600x400.webp",
 
   webUrl: "http://localhost:4200/",
-  baseApiUrl: "https://localhost:45312/api/",
+  baseApiUrl: "https://localhost:5000/api/",
   hostingPath:"D:\\repos\\eCommerce\\eCommerce\\wwwroot\\assets\\images\\"
 };

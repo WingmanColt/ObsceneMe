@@ -1,0 +1,17 @@
+// Name # icon # shortname
+
+Outfits#outfits#outfits
+Jewlery#jewlery#jewlery
+Beauty & Care#beauty#beauty
+Health and housekeeping#health#health
+Automotive industry#automotiv#automotive
+Mobile phones and accessories#mobile#mobile
+Electronics#electronics#electronics
+Smart Home#smarthome#smarthome
+Home and kitchen#homeandkitchen#homekitchen
+Patio, lawn and a garden#garden#garden
+Business, industry and science#business#business
+Tools & Home Improvement#tools#tools
+Appliances#appliances#appliances
+Office and school tools#office#office
+Toys and games#toys#toys

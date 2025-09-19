@@ -16,6 +16,12 @@
     <RootNamespace>eCommerce</RootNamespace>	  
   </PropertyGroup>
 
+	<ItemGroup>
+		<None Update="..\..\certs\obscene.me.pfx">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	
   <ItemGroup>
     <PackageReference Include="brevo_csharp" Version="1.0.0" />
     <PackageReference Include="Dapper" Version="2.1.35" />

@@ -1,0 +1,24 @@
+Christmas#gifts#cday
+New Year's Day#glass-cheers#newyear
+Baba Marta Day#venus-mars#bmarta
+Easter#egg#easter
+Labour Day#tools#labday
+Birthday#birthday-cake#birthday
+Name Day#signature#nameday
+Wedding#people-carry#wedding
+Graduation#graduation-cap#graduation
+Baptism#baby#baptism
+Engagement#restroom#engagement
+New Born Child#baby-carriage#newchild
+New Car#car-side#newcar
+New Home#home#newhome
+New Work#briefcase#newwork
+Valentine's Day#heart#vday
+Mother's Day#hand-holding-heart#motherday
+Father's Day#user-tie#fatherday
+Retirement#id-card#retirement
+Anniversary#trophy#anniversary
+Sport#dumbbell#fit
+Summer#temperature-high#summer
+Halloween#candy#hallowen
+Winter#snowflake#winter

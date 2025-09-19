@@ -1,0 +1,7 @@
+About Us#la-atlas#about#pages/contact
+Privacy Policy#la-user-sheild#privacy#pages/privacy
+Contact#la-user#contact#pages/contact
+Returns#la-user-sheild#return#pages/returns-warranty
+Warranty#la-user-sheild#warranty#pages/returns-warranty
+FAQ#la-user-sheild#faq#pages/faq
+Shop#la-user-sheild#faq#shop

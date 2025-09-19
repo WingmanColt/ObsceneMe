@@ -1,0 +1,259 @@
+<style>
+    @media (max-width: 767px) {
+        .cs-mobile_hide {
+            display: none;
+        }
+
+        .cs-invoice.cs-style1 {
+            padding: 30px 20px;
+        }
+
+            .cs-invoice.cs-style1 .cs-right_footer {
+                width: 100%;
+            }
+    }
+
+    @media (max-width: 500px) {
+        .cs-invoice.cs-style1 .cs-logo {
+            margin-bottom: 10px;
+        }
+
+        .cs-invoice.cs-style1 .cs-invoice_head {
+            flex-direction: column;
+        }
+
+            .cs-invoice.cs-style1 .cs-invoice_head.cs-type1 {
+                flex-direction: column-reverse;
+                align-items: center;
+                text-align: center;
+            }
+
+                .cs-invoice.cs-style1 .cs-invoice_head.cs-type1.column {
+                    flex-direction: column;
+                    gap: 15px;
+                }
+
+            .cs-invoice.cs-style1 .cs-invoice_head .cs-text_right {
+                text-align: left;
+            }
+
+        .cs-list.cs-style2 li {
+            flex-direction: column;
+        }
+
+            .cs-list.cs-style2 li > * {
+                padding: 5px 20px;
+            }
+
+        .cs-grid_row {
+            grid-gap: 0px;
+        }
+
+        .cs-col_2,
+        .cs-col_3,
+        .cs-col_4 {
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .cs-table.cs-style1.cs-type1 {
+            padding: 0px 20px;
+        }
+
+        .cs-box2_wrap {
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .cs-box.cs-style1.cs-type1 {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .cs-invoice.cs-style1 .cs-invoice_left {
+            max-width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+            .cs-invoice.cs-style1 .cs-invoice_left.w-60 {
+                max-width: 100%;
+            }
+
+            .cs-invoice.cs-style1 .cs-invoice_left.w-65 {
+                max-width: 100%;
+            }
+
+            .cs-invoice.cs-style1 .cs-invoice_left.w-70 {
+                max-width: 100%;
+            }
+
+            .cs-invoice.cs-style1 .cs-invoice_left.w-75 {
+                max-width: 100%;
+            }
+
+            .cs-invoice.cs-style1 .cs-invoice_left.w-80 {
+                max-width: 100%;
+            }
+
+        .cs-ml22 {
+            margin-left: 0px;
+        }
+
+        .cs-mr15 {
+            margin: 0px;
+        }
+
+        .cs-mt100 {
+            margin-top: 50px;
+        }
+
+        .gap-135 {
+            gap: 30px;
+        }
+
+        .mq-align-items {
+            align-items: flex-end;
+        }
+    }
+
+    @media print {
+        .cs-hide_print {
+            display: none !important;
+        }
+
+        .cs-p-25-50 {
+            padding: 25px !important;
+        }
+
+        body {
+            background-color: #ffffff;
+            height: 100%;
+            overflow: hidden;
+        }
+    }
+</style>
+<body style="margin-top: 0; color: #777777; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5em; overflow-x: hidden; background-color: #f5f7ff;">
+    <div class="cs-container" style="margin-top: 0; line-height: 1.5em; max-width: 880px; padding: 30px 15px; margin-left: auto; margin-right: auto; z-index: 10;">
+        <div class="cs-invoice cs-style1" style="margin-top: 0; line-height: 1.5em; background: #fff; border-radius: 10px; padding: 50px;">
+            <div class="cs-invoice_in" id="download_section" style="margin-top: 0; line-height: 1.5em;">
+                <div class="cs-invoice_head cs-type1 cs-mb25" style="margin-top: 0; line-height: 1.5em; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 25px; border-bottom: 1px solid #eaeaea;">
+                    <div class="cs-invoice_left" style="margin-top: 0; line-height: 1.5em; max-width: 55%; float:left;">
+                        <p class="cs-invoice_number cs-primary_color cs-mb5 cs-f16" style="margin-top: 0; line-height: 1.5em; font-size: 16px; margin-bottom: 5px; color: #111111;"><b class="cs-primary_color" style="font-weight: bold; color: #111111;">Order Code:</b> {{ORDER_CODE}}</p>
+                        <p class="cs-invoice_date cs-primary_color cs-m0" style="margin-top: 0; line-height: 1.5em; margin-bottom: 15px; color: #111111; margin: 0px;"><b class="cs-primary_color" style="font-weight: bold; color: #111111;">Date: </b>{{ORDER_DATE}}</p>
+                    </div>
+                    <div class="cs-invoice_right cs-text_right" style="margin-top: 0; line-height: 1.5em; text-align: right; width:50%; float:right;">
+                            <h2>{{WEBNAME}}</h2>
+                    </div>
+                </div>
+                <div class="cs-invoice_head cs-mb10" style="margin-top: 0; line-height: 1.5em; margin-bottom: 10px;">
+                    <div class="cs-invoice_left" style="margin-top: 0; line-height: 1.5em; width: 50%; float:left;">
+                        <b class="cs-primary_color" style="font-weight: bold; color: #111111;">Invoice To:</b>
+                        <p style="margin-top: 0; line-height: 1.5em; margin-bottom: 15px;">
+                            {{CUSTOMER_EMAIL}} <br />
+                            {{CUSTOMER_NAME}}, {{PHONE}} <br />
+                            {{ADDRESS}}, {{TOWN}}, {{STATE}}, <br />{{POSTAL_CODE}}, <br />
+                            {{COUNTRY}}
+                        </p>
+                    </div>
+                    <div class="cs-invoice_right cs-text_right" style="margin-top: 0; line-height: 1.5em; text-align: right; width:50%; float:right;">
+                        <b class="cs-primary_color" style="font-weight: bold; color: #111111;">Pay To:</b>
+                        <p style="margin-top: 0; line-height: 1.5em; margin-bottom: 15px;">
+                            {{WEBNAME}} <br>
+                            Sofia, <br>
+                            Bulgaria<br>
+                            {{OUR_EMAIL}}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cs-table cs-style1" style="margin-top: 0; line-height: 1.5em;">
+                    <div class="cs-round_border" style="margin-top: 0; line-height: 1.5em; border: 1px solid #eaeaea; overflow: hidden; border-radius: 6px;">
+                        <div class="cs-table_responsive" style="margin-top: 0; line-height: 1.5em; overflow-x: auto;">
+                            <table style="width: 100%; caption-side: bottom; border-collapse: collapse; min-width: 600px;" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="text-align: left; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 25%; color: #111111; background: #f6f6f6;" align="left">Item</th>
+                                        <th class="cs-width_2 cs-semi_bold cs-primary_color cs-focus_bg" style="text-align: left; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 16.66666667%; color: #111111; background: #f6f6f6;" align="left">Free Shipping</th>
+                                        <th class="cs-width_2 cs-semi_bold cs-primary_color cs-focus_bg" style="text-align: left; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 16.66666667%; color: #111111; background: #f6f6f6;" align="left">Qty</th>
+                                        <th class="cs-width_2 cs-semi_bold cs-primary_color cs-focus_bg" style="text-align: left; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 16.66666667%; color: #111111; background: #f6f6f6;" align="left">Variant</th>
+                                        <th class="cs-width_2 cs-semi_bold cs-primary_color cs-focus_bg" style="text-align: left; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 16.66666667%; color: #111111; background: #f6f6f6;" align="left">Price</th>
+                                        <th class="cs-width_2 cs-semi_bold cs-primary_color cs-focus_bg" style="text-align: left; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 16.66666667%; color: #111111; background: #f6f6f6;" align="left">Discount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{ITEMS}}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="cs-invoice_footer cs-border_top" style="margin-top: 20px; line-height: 1.5em; border-top: 1px solid #eaeaea;">
+                            <div class="cs-left_footer cs-mobile_hide" style="margin-top: 0; line-height: 1.5em; width: 50%; padding: 10px 15px; float:left;">
+                                <p class="cs-mb0" style="margin-top: 0; line-height: 1.5em; margin-bottom: 0px;"><b class="cs-primary_color" style="font-weight: bold; color: #111111;">Additional Information:</b></p>
+                                <p class="cs-m0" style="margin-top: 0; line-height: 1.5em; margin-bottom: 15px; margin: 0px;">{{NOTES}}</p>
+                                <p class="cs-m0" style="margin-top: 0; line-height: 1.5em; margin-bottom: 15px; margin: 0px;">{{SHIPPING_TYPE}}</p>
+                                <p class="cs-m0" style="margin-top: 0; line-height: 1.5em; margin-bottom: 15px; margin: 0px;">{{PAYMENT_TYPE}}</p>
+                            </div>
+                            <div class="cs-right_footer" style="margin-top: 0; line-height: 1.5em; width: 50%; float:right;">
+                                <table style="width: 100%; caption-side: bottom; border-collapse: collapse; margin-top: -1px;" width="100%">
+                                    <tbody>
+                                        <tr class="cs-border_left" style="border-left: 1px solid #eaeaea;">
+                                            <td class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="border-top: 1px solid #eaeaea; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 25%; color: #111111; background: #f6f6f6;" width="25%">Subtoal</td>
+                                            <td class="cs-width_3 cs-semi_bold cs-focus_bg cs-primary_color cs-text_right" style="border-top: 1px solid #eaeaea; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 25%; color: #111111; background: #f6f6f6; text-align: right;" width="25%" align="right">{{TOTAL_COST}} {{CURRENCY}}</td>
+                                        </tr>
+                                        <tr class="cs-border_left" style="border-left: 1px solid #eaeaea;">
+                                            <td class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="border-top: 1px solid #eaeaea; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 25%; color: #111111; background: #f6f6f6;" width="25%">Discount & Promo</td>
+                                            <td class="cs-width_3 cs-semi_bold cs-focus_bg cs-primary_color cs-text_right" style="border-top: 1px solid #eaeaea; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 25%; color: #111111; background: #f6f6f6; text-align: right;" width="25%" align="right">- {{TOTAL_DISCOUNT}} %</td>
+                                        </tr>
+                                        <tr class="cs-border_left" style="border-left: 1px solid #eaeaea;">
+                                            <td class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="border-top: 1px solid #eaeaea; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 25%; color: #111111; background: #f6f6f6;" width="25%">Total</td>
+                                            <td class="cs-width_3 cs-semi_bold cs-focus_bg cs-primary_color cs-text_right" style="border-top: 1px solid #eaeaea; padding: 10px 15px; line-height: 1.55em; font-weight: 600; width: 25%; color: #111111; background: #f6f6f6; text-align: right;" width="25%" align="right">{{TOTAL_AMOUNT}} {{CURRENCY}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-invoice_footer" style="margin-top: 20px; line-height: 1.5em; display: flex; justify-content: center;" style="width:100%">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td style="padding-right: 10px;">
+                                        <a href="{{FACEBOOK}}" target="_blank" style="text-decoration: none;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24px" height="24px"><linearGradient id="awSgIinfw5_FS5MLHI~A9a" x1="6.228" x2="42.077" y1="4.896" y2="43.432" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0d61a9" /><stop offset="1" stop-color="#16528c" /></linearGradient><path fill="url(#awSgIinfw5_FS5MLHI~A9a)" d="M42,40c0,1.105-0.895,2-2,2H8c-1.105,0-2-0.895-2-2V8c0-1.105,0.895-2,2-2h32	c1.105,0,2,0.895,2,2V40z" /><path d="M25,38V27h-4v-6h4v-2.138c0-5.042,2.666-7.818,7.505-7.818c1.995,0,3.077,0.14,3.598,0.208	l0.858,0.111L37,12.224L37,17h-3.635C32.237,17,32,18.378,32,19.535V21h4.723l-0.928,6H32v11H25z" opacity=".05" /><path d="M25.5,37.5v-11h-4v-5h4v-2.638c0-4.788,2.422-7.318,7.005-7.318c1.971,0,3.03,0.138,3.54,0.204	l0.436,0.057l0.02,0.442V16.5h-3.135c-1.623,0-1.865,1.901-1.865,3.035V21.5h4.64l-0.773,5H31.5v11H25.5z" opacity=".07" /><path fill="#fff" d="M33.365,16H36v-3.754c-0.492-0.064-1.531-0.203-3.495-0.203c-4.101,0-6.505,2.08-6.505,6.819V22h-4v4	h4v11h5V26h3.938l0.618-4H31v-2.465C31,17.661,31.612,16,33.365,16z" /></svg>
+
+                                        </a>
+                                    </td>
+                                    <td style="padding-right: 10px;">
+                                        <a href="{{TIKTOK}}" target="_blank" style="text-decoration: none;">
+                                            <?xml version="1.0" ?>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="24px" height="24px">    <path d="M41,4H9C6.243,4,4,6.243,4,9v32c0,2.757,2.243,5,5,5h32c2.757,0,5-2.243,5-5V9C46,6.243,43.757,4,41,4z M37.006,22.323 c-0.227,0.021-0.457,0.035-0.69,0.035c-2.623,0-4.928-1.349-6.269-3.388c0,5.349,0,11.435,0,11.537c0,4.709-3.818,8.527-8.527,8.527 s-8.527-3.818-8.527-8.527s3.818-8.527,8.527-8.527c0.178,0,0.352,0.016,0.527,0.027v4.202c-0.175-0.021-0.347-0.053-0.527-0.053 c-2.404,0-4.352,1.948-4.352,4.352s1.948,4.352,4.352,4.352s4.527-1.894,4.527-4.298c0-0.095,0.042-19.594,0.042-19.594h4.016 c0.378,3.591,3.277,6.425,6.901,6.685V22.323z" /></svg>
+
+                                        </a>
+                                    </td>
+                                    <td style="padding-right: 10px;">
+                                        <a href="{{INSTAGRAM}}" target="_blank" style="text-decoration: none;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24px" height="24px"><radialGradient id="yOrnnhliCrdS2gy~4tD8ma" cx="19.38" cy="42.035" r="44.899" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fd5" /><stop offset=".328" stop-color="#ff543f" /><stop offset=".348" stop-color="#fc5245" /><stop offset=".504" stop-color="#e64771" /><stop offset=".643" stop-color="#d53e91" /><stop offset=".761" stop-color="#cc39a4" /><stop offset=".841" stop-color="#c837ab" /></radialGradient><path fill="url(#yOrnnhliCrdS2gy~4tD8ma)" d="M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20	c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20	C42.014,38.383,38.417,41.986,34.017,41.99z" /><radialGradient id="yOrnnhliCrdS2gy~4tD8mb" cx="11.786" cy="5.54" r="29.813" gradientTransform="matrix(1 0 0 .6663 0 1.849)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4168c9" /><stop offset=".999" stop-color="#4168c9" stop-opacity="0" /></radialGradient><path fill="url(#yOrnnhliCrdS2gy~4tD8mb)" d="M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20	c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20	C42.014,38.383,38.417,41.986,34.017,41.99z" /><path fill="#fff" d="M24,31c-3.859,0-7-3.14-7-7s3.141-7,7-7s7,3.14,7,7S27.859,31,24,31z M24,19c-2.757,0-5,2.243-5,5	s2.243,5,5,5s5-2.243,5-5S26.757,19,24,19z" /><circle cx="31.5" cy="16.5" r="1.5" fill="#fff" /><path fill="#fff" d="M30,37H18c-3.859,0-7-3.14-7-7V18c0-3.86,3.141-7,7-7h12c3.859,0,7,3.14,7,7v12	C37,33.86,33.859,37,30,37z M18,13c-2.757,0-5,2.243-5,5v12c0,2.757,2.243,5,5,5h12c2.757,0,5-2.243,5-5V18c0-2.757-2.243-5-5-5H18z" /></svg>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="cs-invoice_footer" style="margin-top: 20px; line-height: 1.5em; display: flex; justify-content: center;">
+                        <table>
+                            <tr>
+                                <td>
+                                    <a href="{{WEBURL}}" style="text-decoration:dotted; padding-left:10px;">Our Community</a>
+                                    <a href="{{WEBURL}}/pages/returns-warranty" style="padding-left:10px;">Returns & Warranty</a>
+                                    <a href="{{WEBURL}}/pages/privacy" style="padding-left:10px;">Privacy Policy</a>
+                                    <a href="{{WEBURL}}/pages/faq" style="padding-left:10px;">FAQ</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                    </div>
+                </div>
+
+            </div>
+</body>

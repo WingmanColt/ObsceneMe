@@ -1,0 +1,26 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "5000:5000"
+      - "5001:5001"                   # optional if you serve HTTPS
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ./certs:/app/certs:ro    # mount host certs folder inside container
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ./eCommerce/ClientApp/Dockerfile.frontend
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
+
+# ✅ IMPORTANT: top-level volumes go OUTSIDE the services block
+volumes:
+  dp-keys:                            # named volume (no path needed)
